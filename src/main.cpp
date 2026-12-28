@@ -1,6 +1,6 @@
 #include "raylib.h"
-//#include <thread>
-//#include <chrono>
+#include <thread>
+#include <chrono>
 #include <random>
 
 /* создадим функцию которрая будет ставить 'яблоки' в случайное
@@ -16,10 +16,16 @@ int apples(int ax){
 
 int main(){
     InitWindow(800, 600, "snake");
-    SetTargetFPS(10);
-    int i, j, g, k, q, down;
+    SetTargetFPS(60);
+    int i, j, q, down;
+    int g = 100;
+    int k = 100;
     int applex, appley = 0;
     int ap = 25;
+    int v = 0;
+    float timer = 0.0;
+    //float interval = 0.2;
+
 
     while(!WindowShouldClose()){
     BeginDrawing();
@@ -33,8 +39,12 @@ int main(){
             i = 0;
         }
     }
-    g = g + ap; // для постоянного движения
-    k = down + k;
+    timer = timer + GetFrameTime();
+    if(timer >= 0.2){
+        g = g + ap; // для постоянного движения
+        k = down + k;
+        timer = 0;
+    }
     DrawRectangle(g, k, 25, 25, WHITE);
     
     // координаты х
@@ -78,8 +88,9 @@ int main(){
     if(g == applex && k == appley){
         applex = 0;
         appley = 0;
+        v = v + 1;
     }
-
+    DrawText(TextFormat("count:%i", v), 655, 550, 35, BLUE);
     //std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     EndDrawing();
 
